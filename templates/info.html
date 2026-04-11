@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DocSight — Glaucoma Information</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet"/>
+<style>
+:root{--cream:#FAFAF7;--white:#fff;--ink:#1A1A2E;--ink-soft:#4A4A6A;--ink-light:#8888AA;--blue:#1A3A6E;--blue-light:#EBF0FB;--blue-mid:#AEC6F0;--red:#C0392B;--red-light:#FDECEA;--green:#1A7A4A;--green-light:#E8F5EE;--amber:#B7600A;--amber-light:#FFF3E0;--purple:#5B2D8E;--purple-light:#F3EEFB;--border:#E8E8F0;--shadow-sm:0 1px 3px rgba(26,26,46,.06);--shadow-md:0 4px 16px rgba(26,26,46,.09);--r:14px;--rs:8px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.7}
+header{background:var(--white);border-bottom:1px solid var(--border);padding:0 38px;display:flex;align-items:center;justify-content:space-between;height:66px;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-icon{width:40px;height:40px;background:var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:22px;height:22px;fill:white}
+.logo-name{font-family:'DM Serif Display',serif;font-size:21px;color:var(--ink)}
+.logo-sub{font-size:11px;color:var(--ink-light);margin-top:-2px}
+.nav-links{display:flex;gap:6px}
+.nav-btn{padding:7px 15px;border-radius:var(--rs);font-size:13px;font-weight:600;text-decoration:none;transition:all .2s;border:1.5px solid transparent}
+.nav-btn.active{background:var(--ink);color:white}
+.nav-btn:not(.active){color:var(--ink-soft);border-color:var(--border)}
+.nav-btn:not(.active):hover{border-color:var(--ink);color:var(--ink)}
+
+/* HERO */
+.hero{background:var(--ink);color:white;padding:60px 38px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(26,58,110,.5) 0%,transparent 60%),radial-gradient(ellipse at 70% 50%,rgba(91,45,142,.3) 0%,transparent 60%)}
+.hero-c{position:relative;z-index:1;max-width:660px;margin:0 auto}
+.hero-ey{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:12px}
+.hero-title{font-family:'DM Serif Display',serif;font-size:40px;line-height:1.15;margin-bottom:14px}
+.hero-title em{font-style:italic;color:#93B4F0}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.65);line-height:1.7;max-width:500px;margin:0 auto 28px}
+.hero-stats{display:flex;justify-content:center;gap:38px}
+.hsv{font-family:'DM Serif Display',serif;font-size:26px;color:#93B4F0}
+.hsl{font-size:12px;color:rgba(255,255,255,.5);margin-top:2px}
+
+/* TABS */
+.tab-bar{background:var(--white);border-bottom:1px solid var(--border);padding:0 38px;display:flex;position:sticky;top:66px;z-index:99;overflow-x:auto}
+.tab-btn{padding:15px 20px;font-size:13px;font-weight:600;color:var(--ink-light);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;font-family:'DM Sans',sans-serif;transition:all .2s}
+.tab-btn.active{color:var(--blue);border-bottom-color:var(--blue)}
+.tab-btn:hover{color:var(--ink)}
+
+main{max-width:1040px;margin:0 auto;padding:44px 22px 68px}
+.section{display:none}
+.section.active{display:block}
+
+.sec-ey{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:7px}
+.sec-title{font-family:'DM Serif Display',serif;font-size:32px;color:var(--ink);margin-bottom:9px}
+.sec-sub{font-size:15px;color:var(--ink-soft);max-width:600px;margin-bottom:32px}
+
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:26px;box-shadow:var(--shadow-sm)}
+.ct{font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-light);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.ct::after{content:'';flex:1;height:1px;background:var(--border)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+/* GLAUCOMA HERO CARD */
+.ghc{background:linear-gradient(135deg,#1A1A2E 0%,#1A3A6E 100%);border-radius:var(--r);padding:36px;color:white;margin-bottom:20px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.ghc-title{font-family:'DM Serif Display',serif;font-size:28px;margin-bottom:11px;line-height:1.2}
+.ghc-sub{font-size:13px;color:rgba(255,255,255,.65);line-height:1.7}
+.gsg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gs{background:rgba(255,255,255,.08);border-radius:9px;padding:14px;text-align:center}
+.gsv{font-family:'DM Serif Display',serif;font-size:22px;color:#93B4F0}
+.gsl{font-size:11px;color:rgba(255,255,255,.55);margin-top:2px}
+
+/* TYPE CARDS */
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.tc{border-radius:var(--rs);padding:18px;border:1.5px solid}
+.tc.open{background:var(--blue-light);border-color:var(--blue-mid);color:var(--blue)}
+.tc.angle{background:var(--red-light);border-color:#F5B7B1;color:var(--red)}
+.tc.normal{background:var(--green-light);border-color:#A9DFBF;color:var(--green)}
+.tc.sec{background:var(--amber-light);border-color:#FAD7A0;color:var(--amber)}
+.tc-icon{font-size:24px;margin-bottom:8px}
+.tc-name{font-size:13px;font-weight:700;margin-bottom:5px}
+.tc-desc{font-size:11px;line-height:1.6;opacity:.85}
+
+/* OPTIC DISC */
+.disc-card{background:linear-gradient(135deg,var(--blue-light),#F3EEFB);border:1px solid var(--blue-mid);border-radius:var(--r);padding:26px;margin-bottom:18px}
+.disc-title{font-family:'DM Serif Display',serif;font-size:19px;color:var(--blue);margin-bottom:9px}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.di{background:white;border-radius:var(--rs);padding:13px;border:1px solid var(--border)}
+.di-t{font-size:12px;font-weight:700;color:var(--blue);margin-bottom:3px}
+.di-d{font-size:12px;color:var(--ink-soft);line-height:1.5}
+
+.sl-list{list-style:none}
+.sl-list li{padding:9px 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:11px;font-size:14px;color:var(--ink-soft)}
+.sl-list li:last-child{border-bottom:none}
+.sl-list li::before{content:'●';color:var(--blue);font-size:8px;margin-top:7px;flex-shrink:0}
+
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ri{padding:14px;border-radius:var(--rs);border:1px solid var(--border);background:var(--cream)}
+.ri-icon{font-size:20px;margin-bottom:7px}
+.ri-t{font-size:13px;font-weight:700;margin-bottom:3px}
+.ri-d{font-size:12px;color:var(--ink-soft);line-height:1.5}
+
+/* TESTS */
+.tcard{display:flex;gap:14px;padding:17px;background:var(--white);border:1px solid var(--border);border-radius:var(--rs);margin-bottom:11px;transition:box-shadow .2s}
+.tcard:hover{box-shadow:var(--shadow-md)}
+.tnum{width:34px;height:34px;background:var(--blue);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;margin-top:2px}
+.ttitle{font-size:14px;font-weight:700;margin-bottom:4px}
+.tdesc{font-size:13px;color:var(--ink-soft);line-height:1.55}
+
+/* TIP CARDS */
+.tipcard{border-radius:var(--r);padding:20px;border:1px solid var(--border);background:var(--white);display:flex;gap:14px;align-items:flex-start;margin-bottom:11px;transition:box-shadow .2s}
+.tipcard:hover{box-shadow:var(--shadow-md)}
+.tip-icon{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.tip-body h3{font-size:15px;font-weight:700;margin-bottom:4px}
+.tip-body p{font-size:13px;color:var(--ink-soft);line-height:1.6}
+
+/* TABLE */
+.stbl{width:100%;border-collapse:collapse;font-size:14px}
+.stbl th{text-align:left;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink-light);padding:9px 13px;border-bottom:2px solid var(--border)}
+.stbl td{padding:11px 13px;border-bottom:1px solid var(--border);color:var(--ink-soft);vertical-align:top}
+.stbl tr:last-child td{border-bottom:none}
+.stbl tr:hover td{background:var(--cream)}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.bg{background:var(--green-light);color:var(--green)}
+.ba{background:var(--amber-light);color:var(--amber)}
+.br{background:var(--red-light);color:var(--red)}
+.bb{background:var(--blue-light);color:var(--blue)}
+
+/* RESOURCES */
+.rc-link{display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--white);border:1px solid var(--border);border-radius:var(--rs);text-decoration:none;color:var(--ink);transition:all .2s;margin-bottom:9px}
+.rc-link:hover{border-color:var(--blue);box-shadow:var(--shadow-md);transform:translateX(3px)}
+.rc-title{font-size:13px;font-weight:700;margin-bottom:2px}
+.rc-sub{font-size:11px;color:var(--ink-light)}
+
+/* EMERGENCY */
+.emerg{background:var(--red-light);border:2px solid #F5B7B1;border-radius:var(--r);padding:26px;text-align:center;margin-top:28px}
+.emerg-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--red);margin-bottom:7px}
+.emerg-signs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:13px}
+.esign{background:white;border:1px solid #F5B7B1;border-radius:99px;padding:5px 14px;font-size:13px;font-weight:600;color:var(--red)}
+
+footer{background:var(--ink);color:rgba(255,255,255,.5);text-align:center;padding:22px;font-size:12px}
+footer span{color:rgba(255,255,255,.25);margin:0 8px}
+
+.section.active .card,.section.active .tipcard,.section.active .tcard,.section.active .tc{animation:fu .4s ease both}
+@keyframes fu{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.g2,.g3,.ghc,.type-grid,.rg,.dg{grid-template-columns:1fr}.hero-stats{gap:18px}.hero-title{font-size:28px}.tab-bar,header,main{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="/">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></div>
+    <div><div class="logo-name">DocSight</div><div class="logo-sub">Glaucoma Information</div></div>
+  </a>
+  <div class="nav-links">
+    <a class="nav-btn" href="/">← Screening Tool</a>
+    <a class="nav-btn active" href="/info">Information</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-c">
+    <div class="hero-ey">DocSight · Glaucoma Awareness</div>
+    <h1 class="hero-title">Understanding <em>Glaucoma</em><br>The Silent Thief of Sight</h1>
+    <p class="hero-sub">Comprehensive guide covering types, diagnostic tests, risk factors, prevention, and how to protect your optic nerve health for life.</p>
+    <div class="hero-stats">
+      <div><div class="hsv">80M</div><div class="hsl">People affected worldwide</div></div>
+      <div><div class="hsv">50%</div><div class="hsl">Don't know they have it</div></div>
+      <div><div class="hsv">#2</div><div class="hsl">Leading cause of blindness</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab(0)">🔵 About Glaucoma</button>
+  <button class="tab-btn" onclick="switchTab(1)">🧪 Diagnostic Tests</button>
+  <button class="tab-btn" onclick="switchTab(2)">🛡️ Prevention & Care</button>
+  <button class="tab-btn" onclick="switchTab(3)">🔗 Resources</button>
+</div>
+
+<main>
+
+<!-- ── SECTION 1: ABOUT ── -->
+<div class="section active" id="sec-0">
+  <div class="sec-ey">Disease Overview</div>
+  <div class="sec-title">What is Glaucoma?</div>
+  <div class="sec-sub">A group of eye diseases causing optic nerve damage — often silently — until significant vision is permanently lost.</div>
+
+  <div class="ghc">
+    <div>
+      <div class="ghc-title">The Silent Thief of Sight</div>
+      <p class="ghc-sub">Glaucoma damages the optic nerve — the vital link between the eye and the brain — usually due to high intraocular pressure. Because it has no early symptoms and peripheral vision is lost first, most people don't notice until significant irreversible damage has occurred. Once lost, glaucoma vision <strong style="color:#93B4F0">cannot be restored</strong>.</p>
+    </div>
+    <div class="gsg">
+      <div class="gs"><div class="gsv">80M</div><div class="gsl">Affected worldwide</div></div>
+      <div class="gs"><div class="gsv">50%</div><div class="gsl">Cases undiagnosed</div></div>
+      <div class="gs"><div class="gsv">111M</div><div class="gsl">Projected by 2040</div></div>
+      <div class="gs"><div class="gsv">irreversible</div><div class="gsl">Vision loss — prevention is key</div></div>
+    </div>
+  </div>
+
+  <!-- OPTIC DISC -->
+  <div class="disc-card" style="margin-bottom:18px">
+    <div class="disc-title">🔍 The Optic Disc — What This AI Analyses</div>
+    <p style="font-size:14px;color:var(--ink-soft);line-height:1.7">The optic disc is where the optic nerve exits the eye. In glaucoma, the central "cup" enlarges. The <strong>Cup-to-Disc Ratio (CDR)</strong> above 0.65 raises suspicion. Our dual-branch AI specifically focuses on this region using Grad-CAM visualization.</p>
+    <div class="dg">
+      <div class="di"><div class="di-t">Optic Disc</div><div class="di-d">Exit point of the optic nerve. Bright circular region in fundus photos.</div></div>
+      <div class="di"><div class="di-t">Optic Cup</div><div class="di-d">Central depression. Enlarges as glaucoma destroys nerve fibres — key diagnostic sign.</div></div>
+      <div class="di"><div class="di-t">Cup-to-Disc Ratio</div><div class="di-d">Normal &lt;0.5. Suspicious &gt;0.65. Our AI model learns this automatically from optic disc images.</div></div>
+    </div>
+  </div>
+
+  <!-- TYPES -->
+  <div class="card" style="margin-bottom:18px">
+    <div class="ct">Types of Glaucoma</div>
+    <div class="type-grid">
+      <div class="tc open"><div class="tc-icon">👁</div><div class="tc-name">Primary Open-Angle Glaucoma (POAG)</div><div class="tc-desc">Most common (90%). Drainage canals clog gradually. No pain. Peripheral vision lost first. Detected only by exam.</div></div>
+      <div class="tc angle"><div class="tc-icon">⚠️</div><div class="tc-name">Acute Angle-Closure Glaucoma</div><div class="tc-desc">Sudden blockage — EMERGENCY. Sudden pain, nausea, halos, sudden vision loss. Requires immediate treatment.</div></div>
+      <div class="tc normal"><div class="tc-icon">📊</div><div class="tc-name">Normal-Tension Glaucoma</div><div class="tc-desc">Optic nerve damage despite normal IOP. Possibly poor blood flow to optic nerve. Common in Japanese descent.</div></div>
+      <div class="tc sec"><div class="tc-icon">🔬</div><div class="tc-name">Secondary Glaucoma</div><div class="tc-desc">Caused by another condition — injury, inflammation, cataract, diabetes, or corticosteroid medication use.</div></div>
+    </div>
+  </div>
+
+  <div class="g2" style="gap:18px">
+    <div class="card">
+      <div class="ct">Symptoms</div>
+      <ul class="sl-list">
+        <li>Gradual loss of peripheral (side) vision in both eyes</li>
+        <li>Tunnel vision in advanced stages</li>
+        <li>Sudden severe eye pain (acute angle-closure)</li>
+        <li>Headache and nausea with eye pain</li>
+        <li>Blurred vision, halos around lights</li>
+        <li>Eye redness without obvious cause</li>
+        <li><strong>Early POAG has NO symptoms</strong> — only detected by screening</li>
+      </ul>
+      <div style="margin-top:13px;padding:11px 13px;background:var(--blue-light);border-radius:var(--rs);font-size:12px;color:var(--blue)">
+        🔵 <strong>Key fact:</strong> Up to 40% of optic nerve fibres may already be destroyed by the time vision loss is noticed. This is why AI-assisted early screening matters.
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">Risk Factors</div>
+      <div class="rg" style="grid-template-columns:1fr 1fr">
+        <div class="ri"><div class="ri-icon">📅</div><div class="ri-t">Age Over 60</div><div class="ri-d">Risk increases significantly after age 60</div></div>
+        <div class="ri"><div class="ri-icon">🧬</div><div class="ri-t">Family History</div><div class="ri-d">4× higher risk if first-degree relative has it</div></div>
+        <div class="ri"><div class="ri-icon">👁</div><div class="ri-t">High IOP</div><div class="ri-d">Main modifiable risk factor for POAG</div></div>
+        <div class="ri"><div class="ri-icon">🔭</div><div class="ri-t">High Myopia</div><div class="ri-d">Nearsightedness increases glaucoma risk</div></div>
+        <div class="ri"><div class="ri-icon">🩸</div><div class="ri-t">Diabetes</div><div class="ri-d">Doubles the risk of developing glaucoma</div></div>
+        <div class="ri"><div class="ri-icon">💊</div><div class="ri-t">Steroid Use</div><div class="ri-d">Long-term corticosteroids can raise IOP</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 2: DIAGNOSTIC TESTS ── -->
+<div class="section" id="sec-1">
+  <div class="sec-ey">Clinical Diagnosis</div>
+  <div class="sec-title">Glaucoma Diagnostic Tests</div>
+  <div class="sec-sub">Glaucoma requires multiple tests for complete diagnosis. AI screening is a first step — not a replacement for clinical evaluation.</div>
+
+  <div class="tcard"><div class="tnum">1</div><div><div class="ttitle">Tonometry — Intraocular Pressure (IOP)</div><div class="tdesc">Measures eye pressure. Normal range 10–21 mmHg; above 21 mmHg is suspicious. The "puff of air" test or Goldmann applanation (gold standard). High IOP alone does not confirm glaucoma — some patients have normal-tension glaucoma.</div></div></div>
+  <div class="tcard"><div class="tnum">2</div><div><div class="ttitle">Ophthalmoscopy — Optic Nerve Examination</div><div class="tdesc">Direct dilated exam of the optic disc. Evaluates Cup-to-Disc Ratio, notch formation, disc haemorrhages, and RNFL thinning. This is what AI fundus analysis approximates — our model specifically focuses on the optic disc region via dual-branch architecture.</div></div></div>
+  <div class="tcard"><div class="tnum">3</div><div><div class="ttitle">Perimetry — Visual Field Testing</div><div class="tdesc">Maps complete field of vision including peripheral. Patient presses button when seeing flashing lights. Detects arcuate scotomas and nasal steps characteristic of glaucoma. Definitive functional test — structural damage often precedes field loss.</div></div></div>
+  <div class="tcard"><div class="tnum">4</div><div><div class="ttitle">OCT — Optical Coherence Tomography</div><div class="tdesc">High-resolution imaging of retinal nerve fibre layer (RNFL) and optic nerve head. Can detect glaucomatous thinning 3–5 years before visual field loss. Most sensitive structural test for early glaucoma. Provides colour-coded maps against normative databases.</div></div></div>
+  <div class="tcard"><div class="tnum">5</div><div><div class="ttitle">Gonioscopy — Drainage Angle Assessment</div><div class="tdesc">Uses mirrored lens to examine drainage angle between iris and cornea. Determines open-angle vs angle-closure type — critical for treatment choice. Essential before any laser or surgical intervention.</div></div></div>
+  <div class="tcard"><div class="tnum">6</div><div><div class="ttitle">Pachymetry — Corneal Thickness</div><div class="tdesc">Measures central corneal thickness (CCT). Thin corneas (&lt;520 μm) underestimate true IOP and increase glaucoma risk independently. Used to correct and interpret tonometry readings accurately.</div></div></div>
+
+  <div class="card" style="margin-top:24px">
+    <div class="ct">How AI Screening Fits In</div>
+    <div class="g3">
+      <div style="padding:15px;background:var(--blue-light);border-radius:var(--rs);border:1px solid var(--blue-mid)">
+        <div style="font-size:20px;margin-bottom:7px">🤖</div>
+        <div style="font-weight:700;font-size:13px;color:var(--blue);margin-bottom:5px">AI Fundus Screening (This Tool)</div>
+        <p style="font-size:12px;color:var(--ink-soft)">Analyses optic disc structure in fundus photos. Fast, scalable, low-cost first-level screening. Identifies who needs urgent referral.</p>
+      </div>
+      <div style="padding:15px;background:var(--amber-light);border-radius:var(--rs);border:1px solid #FAD7A0">
+        <div style="font-size:20px;margin-bottom:7px">🏥</div>
+        <div style="font-weight:700;font-size:13px;color:var(--amber);margin-bottom:5px">Clinical Evaluation</div>
+        <p style="font-size:12px;color:var(--ink-soft)">IOP, gonioscopy, visual field, OCT. Required to confirm or rule out glaucoma. Done by ophthalmologist on referral.</p>
+      </div>
+      <div style="padding:15px;background:var(--green-light);border-radius:var(--rs);border:1px solid #A9DFBF">
+        <div style="font-size:20px;margin-bottom:7px">💊</div>
+        <div style="font-weight:700;font-size:13px;color:var(--green);margin-bottom:5px">Treatment & Monitoring</div>
+        <p style="font-size:12px;color:var(--ink-soft)">Eye drops, laser, surgery. Lifelong monitoring required. AI screening can support between clinic visits.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 3: PREVENTION ── -->
+<div class="section" id="sec-2">
+  <div class="sec-ey">Prevention & Lifestyle</div>
+  <div class="sec-title">Protecting Your Optic Nerve</div>
+  <div class="sec-sub">While glaucoma cannot always be prevented, early detection and lifestyle changes can slow progression significantly.</div>
+
+  <div class="tipcard"><div class="tip-icon" style="background:var(--blue-light)">🩺</div><div class="tip-body"><h3>Regular Eye Pressure Checks</h3><p>If you are over 40, have family history, or diabetes, get your IOP measured annually. High eye pressure is the main modifiable risk factor. Early treatment can prevent vision loss entirely.</p></div></div>
+  <div class="tipcard"><div class="tip-icon" style="background:var(--green-light)">🏃</div><div class="tip-body"><h3>Regular Aerobic Exercise</h3><p>Moderate aerobic exercise (brisk walking, jogging, cycling) can reduce IOP by 2–3 mmHg. Aim for 30 minutes, 3–4 times per week. Avoid inverted yoga poses which temporarily raise IOP.</p></div></div>
+  <div class="tipcard"><div class="tip-icon" style="background:var(--amber-light)">🍵</div><div class="tip-body"><h3>Steady Hydration</h3><p>Drink fluids steadily throughout the day. Drinking large amounts at once (&gt;1 litre) can temporarily raise eye pressure. Very high caffeine intake may increase IOP in some individuals.</p></div></div>
+  <div class="tipcard"><div class="tip-icon" style="background:var(--purple-light)">😴</div><div class="tip-body"><h3>Sleep Position</h3><p>Sleeping with head slightly elevated (15–20°) can help lower IOP during sleep. Sleeping face-down significantly increases IOP. Relevant especially for asymmetric glaucoma patients.</p></div></div>
+  <div class="tipcard"><div class="tip-icon" style="background:var(--red-light)">🚬</div><div class="tip-body"><h3>Avoid Smoking</h3><p>Smoking reduces blood flow to the optic nerve, making it more vulnerable to pressure damage. Quitting at any age significantly reduces optic nerve risk.</p></div></div>
+  <div class="tipcard"><div class="tip-icon" style="background:var(--blue-light)">💊</div><div class="tip-body"><h3>Monitor Steroid Use</h3><p>Long-term corticosteroid eye drops, nasal sprays, or oral tablets can raise IOP (steroid-response glaucoma). If you use steroids regularly, ask your doctor to monitor your IOP periodically.</p></div></div>
+
+  <div class="card" style="margin-top:22px">
+    <div class="ct">Glaucoma Screening Recommendations</div>
+    <table class="stbl">
+      <thead><tr><th>Group</th><th>Frequency</th><th>Tests Required</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td>Adults 18–40, no risk factors</td><td>Every 5–10 years</td><td>IOP, optic disc exam</td><td><span class="badge bg">Low</span></td></tr>
+        <tr><td>Adults 40–54</td><td>Every 2–4 years</td><td>IOP, visual field, disc exam</td><td><span class="badge bb">Moderate</span></td></tr>
+        <tr><td>Adults 55–64</td><td>Every 1–3 years</td><td>Full glaucoma workup</td><td><span class="badge ba">Important</span></td></tr>
+        <tr><td>Adults 65+</td><td>Every 1–2 years</td><td>Full workup including OCT</td><td><span class="badge br">High Priority</span></td></tr>
+        <tr><td>Family history of glaucoma</td><td>Annually from age 35</td><td>IOP, OCT, visual field</td><td><span class="badge br">High Priority</span></td></tr>
+        <tr><td>Diabetics</td><td>Annually</td><td>IOP + fundus exam</td><td><span class="badge br">High Priority</span></td></tr>
+        <tr><td>High myopia (&gt;6 diopters)</td><td>Annually</td><td>IOP, disc, visual field</td><td><span class="badge ba">Important</span></td></tr>
+        <tr><td>Long-term steroid users</td><td>Every 6 months</td><td>IOP measurement</td><td><span class="badge br">High Priority</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="emerg">
+    <div class="emerg-title">⚠️ Acute Angle-Closure — Medical Emergency</div>
+    <p style="font-size:14px;color:var(--ink-soft);margin-top:7px">Go to the nearest eye hospital immediately if you experience:</p>
+    <div class="emerg-signs">
+      <span class="esign">Sudden severe eye pain</span>
+      <span class="esign">Sudden blurred vision</span>
+      <span class="esign">Halos around lights</span>
+      <span class="esign">Nausea and vomiting</span>
+      <span class="esign">Eye redness</span>
+      <span class="esign">Headache with eye pain</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 4: RESOURCES ── -->
+<div class="section" id="sec-3">
+  <div class="sec-ey">Further Reading</div>
+  <div class="sec-title">Trusted Glaucoma Resources</div>
+  <div class="sec-sub">Authoritative sources for patients, caregivers, and healthcare professionals.</div>
+  <div class="g2">
+    <div>
+      <div class="ct">International</div>
+      <a class="rc-link" href="https://glaucoma.org/glaucoma-information/" target="_blank"><span style="font-size:22px">🔵</span><div><div class="rc-title">Glaucoma Research Foundation</div><div class="rc-sub">Types, testing, treatment, living with glaucoma</div></div><span style="margin-left:auto;color:var(--ink-light)">→</span></a>
+      <a class="rc-link" href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/glaucoma" target="_blank"><span style="font-size:22px">🏛️</span><div><div class="rc-title">NIH National Eye Institute</div><div class="rc-sub">Causes, diagnosis, treatment guide</div></div><span style="margin-left:auto;color:var(--ink-light)">→</span></a>
+      <a class="rc-link" href="https://www.aao.org/eye-health/diseases/what-is-glaucoma" target="_blank"><span style="font-size:22px">👁</span><div><div class="rc-title">American Academy of Ophthalmology</div><div class="rc-sub">Clinical overview and management</div></div><span style="margin-left:auto;color:var(--ink-light)">→</span></a>
+      <a class="rc-link" href="https://www.icoph.org" target="_blank"><span style="font-size:22px">🌍</span><div><div class="rc-title">International Council of Ophthalmology</div><div class="rc-sub">Global glaucoma guidelines</div></div><span style="margin-left:auto;color:var(--ink-light)">→</span></a>
+    </div>
+    <div>
+      <div class="ct">Indian Resources</div>
+      <a class="rc-link" href="https://www.lvpei.org" target="_blank"><span style="font-size:22px">🇮🇳</span><div><div class="rc-title">L V Prasad Eye Institute</div><div class="rc-sub">India's premier eye care institution</div></div><span style="margin-left:auto;color:var(--ink-light)">→</span></a>
+      <a class="rc-link" href="https://www.aravind.org" target="_blank"><span style="font-size:22px">🏥</span><div><div class="rc-title">Aravind Eye Care System</div><div class="rc-sub">Free glaucoma screening camps &amp; resources</div></div><span style="margin-left:auto;color:var(--ink-light)">→</span></a>
+      <a class="rc-link" href="https://gcs.net.in" target="_blank"><span style="font-size:22px">🔬</span><div><div class="rc-title">Glaucoma Care Society of India</div><div class="rc-sub">Indian glaucoma guidelines and awareness</div></div><span style="margin-left:auto;color:var(--ink-light)">→</span></a>
+      <a class="rc-link" href="https://www.aiims.edu" target="_blank"><span style="font-size:22px">🎓</span><div><div class="rc-title">AIIMS — Ophthalmology Dept</div><div class="rc-sub">Research, guidelines, patient education</div></div><span style="margin-left:auto;color:var(--ink-light)">→</span></a>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>DocSight <span>·</span> Glaucoma Information Portal <span>·</span> Educational purposes only <span>·</span> Always consult a qualified ophthalmologist</footer>
+
+<script>
+function switchTab(i){
+  document.querySelectorAll('.tab-btn').forEach((t,j)=>t.classList.toggle('active',j===i));
+  document.querySelectorAll('.section').forEach((s,j)=>s.classList.toggle('active',j===i));
+  window.scrollTo({top:document.querySelector('.tab-bar').offsetTop-10,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
