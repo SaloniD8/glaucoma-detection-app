@@ -2,7 +2,7 @@
 
 AI-powered glaucoma screening from fundus photographs using a Dual-Branch EfficientNet model with Test-Time Augmentation (TTA) and Grad-CAM explainability.
 
-🔗 **Live Demo**: [DocSight on Hugging Face Spaces](https://huggingface.co/spaces/Salonideshmukh/DocSight-Glaucoma-Screening)
+🔗 **Live Demo**: https://huggingface.co/spaces/Salonideshmukh/DocSight-Glaucoma-Screening
 
 ---
 
